@@ -1,0 +1,13 @@
+# Optional: copy to hooks.toml to declare hub-managed hooks synced by stack.py to:
+#   - Claude Code (settings.json)
+#   - Codex (hooks.json)
+#   - AntiGravity (plugins/stack/hooks.json, maps UserPromptSubmit -> PreInvocation)
+#   - OpenGhost (~/OpenGhost/rules.json)
+#
+# Place your hook scripts inside hooks/ (invoked by absolute path with `python3 -I` / `py -3 -I`).
+#
+# [[hook]]
+# name = "my-hook"
+# event = "UserPromptSubmit"
+# script = "my-hook.py"
+# timeout = 5

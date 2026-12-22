@@ -75,10 +75,9 @@ stacksync/
 ├── test_stack.py             # Self-check suite (10 tests, temp folders only)
 ├── targets.example.toml      # Copy to ~/.stack/targets.toml (built-in + custom presets)
 ├── sources.example.toml      # Optional: copy to sources.toml to vendor third-party skills
-├── hooks.toml                # Declarative hub-managed hooks
+├── hooks.example.toml        # Optional: copy to hooks.toml to sync hub-managed hooks from hooks/
 ├── openghost-wrappers.toml   # Optional: per-model wrappers for OpenGhost
 ├── instructions/             # core.md + per-harness addenda (claude, codex, antigravity, opencode, openghost)
-├── hooks/                    # Dual-protocol hook scripts (example: research-reminder.py)
 └── skills/                   # Your skills (ships with the `stack` self-management skill)
 ```
 
