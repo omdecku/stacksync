@@ -1,0 +1,88 @@
+# Copy to ~/.stack/targets.toml and edit. That file is per Windows user and is never committed.
+#
+# kind:
+#   claude         a Claude Code profile dir: skills/, agents/, CLAUDE.md (+ hooks in settings.json)
+#   codex-instr    a Codex home: AGENTS.md (+ hooks in hooks.json)
+#   agents-skills  a flat skills folder (Codex & AntiGravity read ~/.agents/skills)
+#   antigravity    an AntiGravity managed plugin dir: plugin.json, rules/AGENTS.md, agents/, hooks.json
+#   opencode       an OpenCode config dir: skills/, agents/ (Claude subagents converted), AGENTS.md
+#   openghost-rules   OpenGhost ~/OpenGhost (merges hub hooks into rules.json)
+#   openghost-context OpenGhost store dir (merges instructions & wrappers into context.json)
+#   project        a repo root: packs go to .claude/skills and .agents/skills
+#   custom         declarative target for any other harness (Cursor, Gemini CLI, Copilot, Windsurf, Cline, Roo...)
+#                  keys: instructions_file, instructions_sources (default ["core.md"]), skills_dirs, agents_dir, max_bytes
+# optional keys: exclude = ["skill-name"], packs = ["pack-name"], core = false, hooks = false, plugin_role = "work"
+
+[[target]]
+name = "claude"
+kind = "claude"
+path = "~/.claude"
+
+[[target]]
+name = "claude-work"
+kind = "claude"
+path = "~/.claude-work"
+
+[[target]]
+name = "codex"
+kind = "codex-instr"
+path = "~/.codex"
+
+[[target]]
+name = "agents"
+kind = "agents-skills"
+path = "~/.agents/skills"
+
+[[target]]
+name = "antigravity"
+kind = "antigravity"
+path = "~/.gemini/config/plugins/stack"
+
+[[target]]
+name = "opencode"
+kind = "opencode"
+path = "~/.config/opencode"
+
+# [[target]]
+# name = "my-project"
+# kind = "project"
+# path = "~/projects/my-app"
+# packs = ["design"]
+
+# --- Custom target presets (Cursor, Gemini CLI, Copilot, Windsurf, Cline / Roo) ---
+
+# [[target]]
+# name = "gemini-cli"
+# kind = "custom"
+# path = "~/.gemini"
+# instructions_file = "GEMINI.md"
+# instructions_sources = ["core.md", "gemini.md"]
+# skills_dirs = ["skills"]
+
+# [[target]]
+# name = "cursor-project"
+# kind = "custom"
+# path = "~/projects/my-app"
+# instructions_file = "AGENTS.md"
+# skills_dirs = [".cursor/skills"]
+
+# [[target]]
+# name = "copilot-project"
+# kind = "custom"
+# path = "~/projects/my-app"
+# instructions_file = ".github/copilot-instructions.md"
+# core = false
+
+# [[target]]
+# name = "windsurf-project"
+# kind = "custom"
+# path = "~/projects/my-app"
+# instructions_file = "AGENTS.md"
+# skills_dirs = [".windsurf/skills"]
+
+# [[target]]
+# name = "cline-project"
+# kind = "custom"
+# path = "~/projects/my-app"
+# instructions_file = "AGENTS.md"
+# skills_dirs = [".agents/skills"]

@@ -1,0 +1,32 @@
+# Hub-managed per-model/provider wrappers synced by stack.py to OpenGhost
+# store/context.json (`wrappers` array, identified by id prefix "stack-").
+# Keep rules short, plain-text (no Markdown backticks), and OpenGhost-native:
+# agent-prompt.js already owns tools, planning, ask_user, skills, git, memory, record, and PowerShell.
+# Note: OpenGhost's normalizeWrapper() drops unknown fields, so hub ownership is tracked by id prefix "stack-".
+
+[[wrapper]]
+name = "chatgpt"
+pattern = "chatgpt:*"
+on = true
+skills = []
+instructions = """
+- Work against an explicit acceptance check. Resolve edge cases from project evidence, state expected behavior before editing, and verify independently.
+- Batch independent read-only checks when every output can be verified; keep normal first waits for short result-dependent calls.
+- On large command output, preserve the full log and report the exit code plus only the evidence needed to accept the result.
+- Avoid Claude-style manual compaction habits; if context starts looping, start a fresh chat with a compact handoff (goal, verified facts, decision reasons, rejected approaches, next step).
+- For spawn_agent, pass model and effort explicitly instead of inheriting parent high effort (never pass effort: "none" to gpt-6.2-*):
+  - fast (read-only lookup/scan): gpt-6.2-sol, effort: low
+  - standard (everyday coding, research, audits, scoped edits): gpt-6.2-sol, effort: medium
+  - heavy (adversarial review, security/auth, hard root cause, architecture): gpt-6.2-sol, effort: high (or gpt-6.2-astra, effort: high for hardest cases)
+  - visual (UI/layout/browser QA): gpt-6.1-terra, effort: medium
+"""
+
+[[wrapper]]
+name = "opencode-go"
+pattern = "opencode-go:*"
+on = true
+skills = []
+instructions = """
+- Stay on the selected OpenCode Go model; do not suggest switching to pay-as-you-go providers or paid APIs unless the owner asks.
+- Free opencode/*-free models are unavailable in OpenGhost (HTTP 403); use OpenCode CLI/desktop directly if free tier is needed.
+"""

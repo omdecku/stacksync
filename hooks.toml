@@ -1,0 +1,17 @@
+# Hub-managed hooks synced by stack.py to Claude (settings.json), Codex (hooks.json),
+# and AntiGravity (plugins/stack/hooks.json).
+# Events use canonical names: "UserPromptSubmit" (mapped to "PreInvocation" for AntiGravity).
+# Scripts live in stack/hooks/ and are invoked by absolute path.
+
+[[hook]]
+name = "research-reminder"
+event = "UserPromptSubmit"
+script = "research-reminder.py"
+timeout = 5
+
+# Add more hub-managed hooks below (scripts live in hooks/).
+# [[hook]]
+# name = "my-hook"
+# event = "UserPromptSubmit"
+# script = "my-hook.py"
+# timeout = 5

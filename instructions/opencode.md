@@ -1,0 +1,8 @@
+## OpenCode specifics
+
+- Default model is the free `opencode/deepseek-v4.1-flash-free` via the `opencode` provider; do not switch to a paid provider or model unless the owner asks. `~/.omo/omo.jsonc` pins every oh-my-openagent agent and category to it.
+- Use OpenCode V2 (`opencode` CLI or desktop app) for normal work. Use the `opencode-v1` wrapper (OpenCode 1.19.6, isolated `~/.opencode-v1/{data,state,cache}`, shared `~/.config/opencode`) only when explicitly asked to work with legacy oh-my-openagent. The oh-my-openagent 5.x plugin is a stub in V2; do not rely on its agents, tools, or hooks.
+- Skills in `~/.config/opencode/skills/`, subagents in `~/.config/opencode/agents/`, and global `AGENTS.md` are generated from your stacksync hub; edit the hub and run `stack.py sync` instead of editing installed copies. OpenCode has no shell-hook mechanism, so hub hooks do not run there.
+- Code navigation: route by question — config keys, strings, manifests, SQL/templates and small/local scopes → OpenCode grep/read; resolved structure (same-name methods, interface implementations, callers, unused symbols, cross-file references) → Serena MCP (`serena` namespace), one provider per question. If Serena fails or times out, fall back once to text search and mark reference-dependent claims as `text-matched`; do not retry in a loop.
+- Ask targeted follow-ups with the `question` tool; invoke subagents through the `task` tool and load skills through the `skill` tool. Hub subagents are whitelisted to file and shell tools, with `webfetch`, `websearch`, `task`, `question` and `todowrite` denied.
+- When setting reasoning for `opencode/deepseek-v4.1-flash-free`, use only `low`, `high`, `max`, or the reasoning toggle; other effort values are not supported by the model.
